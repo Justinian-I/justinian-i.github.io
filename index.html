@@ -27,6 +27,7 @@ dialog{color:var(--ink);background:#111a14;border:1px solid #597153;width:min(72
 {"title":"InvoiceFlow RPA","group":"Automation","status":"UiPath proof of concept","art":"invoice","summary":"Check invoice records, flag duplicates and give reviewers an Excel report that explains each decision.","problem":"Before reviewing invoices for payment, a finance team needs to identify missing fields, invalid amounts and repeated invoice IDs. Higher amounts also need a manager’s review.","built":"I built a UiPath workflow that reads Excel records, validates the fields and checks for duplicate IDs even when their spacing or capitalization differs. A configurable threshold flags invoices for management approval. Each row carries its status and the reason for it.","outcome":"In a demonstration with 10 fictional invoices, the workflow validated 4, flagged 2 for approval and rejected 4. It generated a five-sheet workbook with classification counts, financial totals and two charts.","stack":"UiPath Studio · VB.NET · LINQ · Microsoft Excel","figure":"invoice-dashboard","url":"https://github.com/Justinian-I/InvoiceFlow-RPA"},
 {"title":"TripCast","group":"Applications","status":"Public project","art":"weather","summary":"Compare forecasts and save the weather behind a travel decision.","problem":"A traveler looking at a forecast also needs to know which destination it describes and whether the conditions suit the trip.","built":"I connected a React and TypeScript interface to a FastAPI backend and Open-Meteo. Users can search by place or coordinates, inspect a five-day forecast and save requests in SQLite.","outcome":"The app brings weather, air quality, a destination map and travel guidance into one view. Saved requests can be edited and exported.","stack":"React · TypeScript · FastAPI · SQLite","url":"https://github.com/Justinian-I/TripCastWeatherApp"},
 {"title":"EDIE","group":"Automation","status":"Released toolkit","art":"pages","summary":"A practical method for directing and reviewing AI-assisted engineering work.","problem":"When a coding session changes direction, it can become difficult to see what was approved, what changed and how a result was checked.","built":"I created Evidence-Driven Incremental Engineering, a playbook with worksheets, examples and a public control map. It guides a developer through scoping a change, reviewing evidence and deciding what happens next.","outcome":"The public control map includes a worked handoff example. The released toolkit adds reusable materials for applying the method across a project.","stack":"Engineering workflow · Validation · Documentation","url":"https://github.com/Justinian-I/AI-project-control-map"},
+{"title":"Guided AI Build Kit","group":"Automation","status":"Released toolkit","art":"guided","summary":"A practical workflow for turning an idea into a software project with an AI assistant, one clear task at a time.","problem":"People building software with AI often struggle to organize their ideas, maintain project context across conversations and keep track of changes as their projects grow.","built":"I designed and developed a standalone digital toolkit for beginners and independent builders, combining practical guides, reusable AI instructions, project records, task templates and session handoff materials.","outcome":"The released toolkit provides a structured starting point for AI-assisted development across different tools and workflows, with a public GitHub introduction and a separate commercial package.","stack":"AI-assisted development · Context management · Project documentation","url":"https://github.com/Justinian-I/Guided-AI-Build-Kit"},
 {"title":"AI Access Hub","group":"AI & research","status":"Team project","art":"dataset","summary":"Help a nontechnical user move from an image dataset to a trained classifier.","problem":"Collecting suitable images and preparing a training dataset can be a barrier to experimenting with image classification.","built":"My teammates and I developed a Flask application using AutoKeras. My work included image collection, dataset preparation and training image classifiers.","outcome":"The graduation project connected dataset preparation and automated model training in a web application.","stack":"Python · Flask · AutoKeras","url":"https://github.com/Justinian-I/AI-Access-Hub"}
 ]</script>
 <script>
@@ -82,7 +83,7 @@ function path(ctx,points,color,width=1) {
 // Original project illustrations. These use geometric motifs and do not plot market observations.
 function cover(canvas,type) {
   const {ctx,w,h}=context(canvas); if(!w||!h)return;
-  const palettes={signal:['#19211d','#d2f4a7'],range:['#18251f','#a1dabc'],weather:['#17252b','#a5dddd'],pages:['#26251f','#ded59f'],dataset:['#22232b','#c9b9ec']};
+  const palettes={signal:['#19211d','#d2f4a7'],range:['#18251f','#a1dabc'],weather:['#17252b','#a5dddd'],pages:['#26251f','#ded59f'],dataset:['#22232b','#c9b9ec'],guided:['#162724','#a1dabc']};
   const [base,accent]=palettes[type]||palettes.signal;
   ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
   for(let i=9;i<w;i+=14)for(let j=9;j<h;j+=14){ctx.fillStyle='#c8d4b91f';ctx.fillRect(i,j,1,1)}
@@ -109,6 +110,18 @@ function cover(canvas,type) {
     for(let j=0;j<25;j++){const pts=[];for(let i=0;i<=100;i++){const x=i*3.65-182;const wave=38*Math.exp(-((x+55-j*1.9)**2)/680)+56*Math.exp(-((x-60+j*.65)**2)/430);pts.push([x+j*.9,47-j*3.1-wave*(.69+.29*Math.sin(j*.14))-Math.sin(x*.05+j*.18)*3])}ctx.globalAlpha=.35+.5*j/25;path(ctx,pts,accent)}
   }else if(type==='weather'){
     for(let j=0;j<37;j++){const pts=[];for(let i=0;i<=115;i++){const x=-177+i*3.1;pts.push([x,Math.sin(x*.015+j*.11)*26+Math.cos(x*.026-j*.04)*13+j*3-53])}ctx.globalAlpha=.3+.59*(j/37);path(ctx,pts,accent)}
+  }else if(type==='guided'){
+    const stages=['◇','≡','✓','↗'];
+    for(let i=0;i<4;i++){
+      const x=-172+i*90,y=-24;
+      for(let layer=4;layer>=0;layer--){
+        ctx.globalAlpha=.45+(4-layer)*.11;
+        ctx.fillStyle=base;ctx.fillRect(x-layer*1.5,y-layer*2,64,56);
+        ctx.strokeStyle=accent;ctx.lineWidth=.8;ctx.strokeRect(x-layer*1.5,y-layer*2,64,56);
+      }
+      ctx.globalAlpha=1;ctx.fillStyle=accent;ctx.font='20px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(stages[i],x+32,y+28);
+      if(i<3)path(ctx,[[x+69,y+28],[x+83,y+28],[x+78,y+23],[x+83,y+28],[x+78,y+33]],accent,1.2);
+    }
   }else if(type==='pages'){
     for(let j=0;j<12;j++){const y=22-j*4.9;ctx.fillStyle=base;const pts=[[-112,y],[0,y-45],[120,y-4],[8,y+43],[-112,y]];ctx.beginPath();pts.forEach(([x,v],i)=>i?ctx.lineTo(x,v):ctx.moveTo(x,v));ctx.fill();path(ctx,pts,accent)}
     for(let j=0;j<5;j++)path(ctx,[[-59+j*9,-32+j*3],[2+j*9,-57+j*3]],accent);
